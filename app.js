@@ -54,23 +54,23 @@
     if (window.innerWidth > 1080 && header?.classList.contains('nav-open')) closeNav();
   });
 
-  /* ── enquiry form → mailto ── */
+  /* ── enquiry form → send-enquiry.php (stays on the page) ── */
   const form = document.getElementById('enquiryForm');
   if (form) {
     const note = document.getElementById('formNote');
+    const button = form.querySelector('button[type="submit"]');
     const fail = (message) => {
       if (!note) return;
       note.textContent = message;
       note.classList.add('is-error');
     };
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const data = new FormData(form);
       const get = (key) => String(data.get(key) || '').trim();
       const name = get('name');
       const phone = get('phone');
       const email = get('email');
-      const type = get('type');
       const message = get('message');
 
       if (!name) return fail('Please add your name so we know who to reply to.');
@@ -78,21 +78,25 @@
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('That email address does not look right — please check it.');
       if (!message) return fail('Please add a few details about the project.');
 
-      const subject = `Project enquiry — ${type} — ${name}`;
-      const body = [
-        `Name: ${name}`,
-        `Phone: ${phone || '—'}`,
-        `Email: ${email || '—'}`,
-        `Project type: ${type}`,
-        '',
-        'Project details:',
-        message,
-      ].join('\n');
-      window.location.href = `mailto:faisal@faaengineers.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const label = button ? button.textContent : '';
+      if (button) { button.disabled = true; button.textContent = 'Sending…'; }
 
-      if (note) {
-        note.classList.remove('is-error');
-        note.textContent = 'Opening your email app with the details filled in. If nothing opens, email faisal@faaengineers.com.au or call 0413 175 451.';
+      try {
+        const response = await fetch('send-enquiry.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const result = await response.json().catch(() => null);
+        if (response.ok && result && result.ok) {
+          form.reset();
+          if (note) {
+            note.classList.remove('is-error');
+            note.textContent = result.message || 'Thanks — your enquiry has been sent. We will get back to you shortly.';
+          }
+        } else {
+          fail((result && result.message) || 'Sorry — the enquiry could not be sent. Please email faisal@faaengineers.com.au or call 0413 175 451.');
+        }
+      } catch (error) {
+        fail('Sorry — the enquiry could not be sent. Please check your connection and try again, or email faisal@faaengineers.com.au or call 0413 175 451.');
+      } finally {
+        if (button) { button.disabled = false; button.textContent = label || 'Send enquiry'; }
       }
     });
   }

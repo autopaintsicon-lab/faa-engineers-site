@@ -50,7 +50,13 @@ cPanel hosting on VentraIP (`s08ce.syd5.hostingplatform.net.au`, cPanel user `fa
 `ftp.faaengineers.com.au`). Upload the **contents** of `site/` into `public_html/` over
 FTPS, replacing the old `index.html`. `.htaccess` redirects the bare domain to `www.`
 (the AutoSSL certificate covers `faaengineers.com.au`, `www.` and `mail.`) and maps
-`404` to `/404.html`. Canonicals use `https://www.faaengineers.com.au/`. Keep the old `FAA_FinalisedLogo/`, `faisal-photo.jpeg` and project JPGs
+`404` to `/404.html`. Canonicals use `https://www.faaengineers.com.au/`.
+
+The contact form posts to `send-enquiry.php` (PHP 8 on the same host) which emails
+`faisal@faaengineers.com.au` with the attachments (PDF, JPG, PNG, HEIC, DWG, DXF;
+max 5 files / 10 MB each / 20 MB total). Sending relies on the domain's SPF record
+including `spf.hostingplatform.net.au` (set 1 Jan 2027): `v=spf1 include:spf.protection.outlook.com include:spf.hostingplatform.net.au -all`.
+GitHub Pages cannot run the PHP, so the form only works on the cPanel domain. Keep the old `FAA_FinalisedLogo/`, `faisal-photo.jpeg` and project JPGs
 on the server until you confirm nothing links to them, then remove them.
 
 After upload, check: `https://faaengineers.com.au/` home, `/services.html`,
