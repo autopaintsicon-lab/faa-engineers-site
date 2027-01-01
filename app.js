@@ -86,10 +86,7 @@
         const result = await response.json().catch(() => null);
         if (response.ok && result && result.ok) {
           form.reset();
-          if (note) {
-            note.classList.remove('is-error');
-            note.textContent = result.message || 'Thanks — your enquiry has been sent. We will get back to you shortly.';
-          }
+          window.location.href = 'thank-you.html';
         } else {
           fail((result && result.message) || 'Sorry — the enquiry could not be sent. Please email faisal@faaengineers.com.au or call 0413 175 451.');
         }

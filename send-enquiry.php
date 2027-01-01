@@ -32,16 +32,16 @@ if (trim((string)($_POST['website'] ?? '')) !== '') {
     reply(true, 'Thanks — your enquiry has been sent.');
 }
 
-// ── Simple per-IP rate limit (5 per hour) ───────────────────────────────────
+// ── Simple per-IP rate limit (20 per hour) ───────────────────────────────────
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
-$limitFile = sys_get_temp_dir() . '/faa_enq_' . md5($ip);
+$limitFile = sys_get_temp_dir() . '/faa_enq_v2_' . md5($ip);
 $now = time();
 $hits = [];
 if (is_file($limitFile)) {
     $raw = @file_get_contents($limitFile);
     if ($raw) { $hits = array_filter(array_map('intval', explode(',', $raw)), fn($t) => $t > $now - 3600); }
 }
-if (count($hits) >= 5) {
+if (count($hits) >= 20) {
     reply(false, 'Too many enquiries have been sent from this connection. Please try again later or email us directly.', 429);
 }
 
