@@ -67,6 +67,17 @@ $type  = $clean($type);
 // ── Files ────────────────────────────────────────────────────────────────────
 $files = [];
 $total = 0;
+// A single file arrives with scalar fields; normalise to the multi-file array shape.
+if (!empty($_FILES['files']) && isset($_FILES['files']['name']) && !is_array($_FILES['files']['name'])) {
+    $f = $_FILES['files'];
+    $_FILES['files'] = [
+        'name'     => [$f['name']],
+        'type'     => [$f['type']],
+        'tmp_name' => [$f['tmp_name']],
+        'error'    => [$f['error']],
+        'size'     => [$f['size']],
+    ];
+}
 if (!empty($_FILES['files']) && is_array($_FILES['files']['name'])) {
     $n = count($_FILES['files']['name']);
     if ($n > $MAX_FILES) reply(false, "Please attach up to {$MAX_FILES} files at a time.", 422);
