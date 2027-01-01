@@ -88,11 +88,11 @@
         'Project details:',
         message,
       ].join('\n');
-      window.location.href = `mailto:info@faaengineers.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:faisal@faaengineers.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
       if (note) {
         note.classList.remove('is-error');
-        note.textContent = 'Opening your email app with the details filled in. If nothing opens, email info@faaengineers.com.au or call 0413 175 451.';
+        note.textContent = 'Opening your email app with the details filled in. If nothing opens, email faisal@faaengineers.com.au or call 0413 175 451.';
       }
     });
   }

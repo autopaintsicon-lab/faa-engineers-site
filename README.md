@@ -46,9 +46,11 @@ python3 -m http.server 4180
 
 ## Deploying
 
-cPanel hosting (the domain's nameservers are on VentraIP's `nameserver.net.au`). Upload the
-**contents** of `site/` into `public_html/` (File Manager or FTP), replacing the old
-single `index.html`. Keep the old `FAA_FinalisedLogo/`, `faisal-photo.jpeg` and project JPGs
+cPanel hosting on VentraIP (`s08ce.syd5.hostingplatform.net.au`, cPanel user `faaengin`, FTP
+`ftp.faaengineers.com.au`). Upload the **contents** of `site/` into `public_html/` over
+FTPS, replacing the old `index.html`. `.htaccess` redirects the bare domain to `www.`
+(the AutoSSL certificate covers `faaengineers.com.au`, `www.` and `mail.`) and maps
+`404` to `/404.html`. Canonicals use `https://www.faaengineers.com.au/`. Keep the old `FAA_FinalisedLogo/`, `faisal-photo.jpeg` and project JPGs
 on the server until you confirm nothing links to them, then remove them.
 
 After upload, check: `https://faaengineers.com.au/` home, `/services.html`,
